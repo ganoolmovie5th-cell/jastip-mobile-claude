@@ -72,3 +72,8 @@ Proyek ini memakai Expo SDK 58. Expo Go di iPhone hanya mendukung SDK terbaru (s
 ## License
 
 MIT
+
+## QA
+
+
+Run `npm install` before `npm start`; `node_modules` was missing.
