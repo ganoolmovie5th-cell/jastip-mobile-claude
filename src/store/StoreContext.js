@@ -22,6 +22,8 @@ const STORAGE_KEYS = {
 };
 
 const StoreContext = createContext(null);
+// Never mutate state objects in place: return a new array with the first item as default.
+const withFirstDefault = (list) => list.map((x, i) => (i === 0 ? { ...x, isDefault: true } : x));
 
 // Seberapa sering status pesanan maju satu tahap (simulasi real-time).
 const SIM_INTERVAL_MS = 20000;
@@ -127,15 +129,15 @@ export function StoreProvider({ children }) {
       if (addr.isDefault) {
         next = next.map((x) => ({ ...x, isDefault: x.id === (addr.id || next[next.length - 1].id) }));
       }
-      if (!next.some((x) => x.isDefault) && next.length) next[0].isDefault = true;
+      if (!next.some((x) => x.isDefault) && next.length) next = withFirstDefault(next);
       return next;
     });
   }, []);
 
   const removeAddress = useCallback((id) => {
     setAddresses((prev) => {
-      const next = prev.filter((x) => x.id !== id);
-      if (!next.some((x) => x.isDefault) && next.length) next[0].isDefault = true;
+      let next = prev.filter((x) => x.id !== id);
+      if (!next.some((x) => x.isDefault) && next.length) next = withFirstDefault(next);
       return next;
     });
   }, []);
@@ -158,8 +160,8 @@ export function StoreProvider({ children }) {
 
   const removePayment = useCallback((id) => {
     setPayments((prev) => {
-      const next = prev.filter((x) => x.id !== id);
-      if (!next.some((x) => x.isDefault) && next.length) next[0].isDefault = true;
+      let next = prev.filter((x) => x.id !== id);
+      if (!next.some((x) => x.isDefault) && next.length) next = withFirstDefault(next);
       return next;
     });
   }, []);

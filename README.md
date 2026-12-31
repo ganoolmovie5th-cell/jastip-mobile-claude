@@ -77,3 +77,9 @@ MIT
 
 
 Run `npm install` before `npm start`; `node_modules` was missing.
+
+```bash
+npm test
+```
+
+Tes: `openWhatsApp` dan `StoreContext` (alamat, pembayaran, pesanan, notifikasi) lewat `jest-expo` + Testing Library.
